@@ -38,4 +38,18 @@ it('Deve fazer cadastro com sucesso, usando faker', () => {
 
 });
 
+it('Deve preencher cadastro com sucesso - usando comando customizado', () => {
+   let email = `Fabio8${Date.now()}@teste.com` 
+
+    cy.preencherCadastro(
+        'Fabio Pinheiro',
+        email,
+        '454564564454',
+        'Teste@123',
+        'Teste@123'
+
+    )
+     cy.url().should('include','dashboard')
+});
+
 });

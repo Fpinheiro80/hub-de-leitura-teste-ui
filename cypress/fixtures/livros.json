@@ -1,0 +1,25 @@
+[
+    {
+        "Livro": "1984",
+        "categoria": "Ficção"
+        
+    },
+
+    {
+        "livro": "Dom Quixote",
+        "categoria": "Romance"
+
+    },
+
+    {
+        "Livro": "O Hobbit",
+        "categoria": "Aventura"
+
+
+    }
+
+
+
+
+
+]
