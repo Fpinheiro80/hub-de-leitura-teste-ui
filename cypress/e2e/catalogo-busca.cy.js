@@ -17,6 +17,32 @@ describe('Funcionalidade: Busca no catalogo', () => {
         cy.get('.card-title').should('contain',catalogo[1].livro )
     });
 
+    it('Deve fazer a busca de um livro usando fixture', () => {
+        cy.fixture('livros').then((cat) =>{
+            cy.get('#search-input').type(cat[1].livro)
+            cy.get('.card-title').should('contain',cat[1].livro )
+   
+        })
+
+    });
+
+    it.only('Deve validar todos os livros da lista', () => {
+        cy.fixture('livros').then((cat) =>{
+            cat.forEach(item =>{
+                 cy.get('#search-input').clear().type(item.Livro)
+                 cy.get('.card-title').should('contain', item.Livro )
+
+
+            })
+
+
+
+        })
+        
+
+
+    });
+
 
 
 });
