@@ -10,6 +10,10 @@ describe('Funcionalidade: Cadastro no hub de leitura', () => {
        
     });
 
+    afterEach(() => {
+       cy.screenshot()
+    });
+
 it('Deve fazer cadastro com sucesso, usando função JS', () => {
     let email = `Fabio8${Date.now()}@teste.com` 
 
@@ -62,7 +66,7 @@ it('Deve fazer cadastro com sucesso - Usandp Page Objects ', () => {
 });
 
 
-it.only('Deve validar mensagem ao tentar cadastrar sem preencher o nome', () => {
+it('Deve validar mensagem ao tentar cadastrar sem preencher o nome', () => {
     cadastroPage.preencherCadastro('','fabio@teste.com', '1645645151', 'senha123','senha123')
     cy.get(':nth-child(1) > .invalid-feedback').should('contain', 'Nome deve ter pelo menos 2 caracteres')
 });
