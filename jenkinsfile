@@ -1,7 +1,20 @@
 pipeline {
     agent any
 
+    environment {
+        JENKINS_NODE_COOKIE = 'dontKillMe'
+    }
+
     stages {
+
+        stage('Liberar a porta 3000') {
+            steps {
+                bat '''
+                    for /f "tokens=5" %%a in ('netstat -ano ^| findstr :3000 ^| findstr LISTENING') do taskkill /F /T /PID %%a
+                    exit /b 0
+                '''
+            }
+        }
 
         stage('Clonar o hub de leitura integrado') {
             steps {
@@ -20,9 +33,16 @@ pipeline {
 
         stage('Subir a aplicação') {
             steps {
-                dir('hub-de-leitura-integrado') {
-                    bat 'npm start'
-                }
+                bat '''
+                    powershell -Command "Start-Process -FilePath npm.cmd -ArgumentList 'start' -WorkingDirectory 'hub-de-leitura-integrado' -WindowStyle Hidden -RedirectStandardOutput app.log -RedirectStandardError app-erro.log"
+                '''
+                bat 'npx --yes wait-on http://localhost:3000'
+            }
+        }
+
+        stage('Abrir o site') {
+            steps {
+                bat 'start "" http://localhost:3000/login.html'
             }
         }
     }
