@@ -6,6 +6,7 @@ pipeline {
 
         stage('Clonar o hub de leitura integrado') {
             steps {
+                bat 'if exist hub-de-leitura-integrado rmdir /s /q hub-de-leitura-integrado'
                 bat 'git clone https://github.com/EBAC-QE/hub-de-leitura-integrado.git'
             }
         }
