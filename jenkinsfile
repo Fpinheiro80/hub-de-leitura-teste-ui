@@ -4,7 +4,7 @@ pipeline{
 
     stages{
 
-        stage{"Clonar o hub de leitura integrado"} {
+        stage("Clonar o hub de leitura integrado") {
             steps{
               bat "git clone https://github.com/EBAC-QE/hub-de-leitura-integrado.git"
 
@@ -12,9 +12,10 @@ pipeline{
         }
 
 
-        stage{"Instalar dependências do projeto"} {
+        stage("Instalar dependências do projeto") {
             steps{
               dir('hub-de-leitura-integrado'){
+                bat 'npm install'
                 bat 'npm start'
               }
 
