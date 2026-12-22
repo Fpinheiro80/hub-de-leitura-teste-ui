@@ -1,24 +1,37 @@
-pipeline{
+pipeline {
     agent any
-   
 
-    stages{
+    stages {
 
-        stage("Clonar o hub de leitura integrado") {
-            steps{
-              bat "git clone https://github.com/EBAC-QE/hub-de-leitura-integrado.git"
-
+        stage('Clonar o hub de leitura integrado') {
+            steps {
+                bat 'if exist hub-de-leitura-integrado rmdir /s /q hub-de-leitura-integrado'
+                bat 'git clone https://github.com/EBAC-QE/hub-de-leitura-integrado.git'
             }
         }
 
+        stage('Instalar dependências do projeto') {
+            steps {
+                dir('hub-de-leitura-integrado') {
+                    bat 'npm install'
+                }
+            }
+        }
 
-        stage("Instalar dependências do projeto") {
-            steps{
-              dir('hub-de-leitura-integrado'){
-                bat 'npm install'
-                bat 'npm start'
-              }
+        stage('Subir a aplicação') {
+            steps {
+                dir('hub-de-leitura-integrado') {
+                    bat 'start /B npm start'
+                }
+                bat 'npx --yes wait-on http://localhost:3000'
+            }
+        }
 
+        stage('Executar testes Cypress') {
+            steps {
+                bat 'npm ci'
+                bat 'npx cypress install'
+                bat 'npx cypress run'
             }
         }
     }
