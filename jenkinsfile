@@ -1,6 +1,5 @@
 pipeline {
     agent any
-    
 
     stages {
 
@@ -15,11 +14,16 @@ pipeline {
             steps {
                 dir('hub-de-leitura-integrado') {
                     bat 'npm install'
-                    bat 'npm start'
                 }
             }
         }
 
-        
+        stage('Subir a aplicação') {
+            steps {
+                dir('hub-de-leitura-integrado') {
+                    bat 'npm start'
+                }
+            }
+        }
     }
 }
